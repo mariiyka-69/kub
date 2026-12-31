@@ -310,7 +310,8 @@ function fund(f){const w=mk('div','fd'),c=FUND[f];
   w.append(mk('p','fn','Разом зібрали й задонатили майже'),mk('p','fs','183 млн грн'),g)}
  else{w.classList.add('ty');const r=(t,k)=>{const l=mk('div','fl');l.append(...k.map(logo));w.append(mk('p','fn',t),l)};r('Збори можливі завдяки девелоперам',['blago','kreator']);r('і партнерам',['atlas','pzh']);w.lastChild.previousSibling.classList.add('sub');w.lastChild.classList.add('sm')}
  return w}
-function openStory(m,n,from=0){last={m,n,i:from};[...$('dots').children].forEach((d,k)=>d.classList.toggle('now',MEMORIES[k].id===m.id));sm=m;smn=`Спогад ${n} з ${MEMORIES.length}`;$('st').textContent=m.title;$('bars').innerHTML=m.slides.map(()=>'<i><b></b></i>').join('');
+const hit=(p,t)=>{try{self.goatcounter?.count?.({path:p,title:t,event:true})}catch(e){}};
+function openStory(m,n,from=0){hit('spohad-'+m.id,'Спогад: '+(m.title||'Синдикативне дослідження'));last={m,n,i:from};[...$('dots').children].forEach((d,k)=>d.classList.toggle('now',MEMORIES[k].id===m.id));sm=m;smn=`Спогад ${n} з ${MEMORIES.length}`;$('st').textContent=m.title;$('bars').innerHTML=m.slides.map(()=>'<i><b></b></i>').join('');
  $('slides').replaceChildren(...m.slides.map((q,i)=>{const d=document.createElement('div');d.className='sl '+q.fit+(i%2?' back':'');const u='mem/'+q.f;
   if(q.fit==='text'){d.innerHTML='<div class="tx">'+document.querySelector('#sh svg').outerHTML+'</div>';return d}
   if(q.fit==='fund'){d.append(fund(q.f));return d}
@@ -347,11 +348,11 @@ $('snd').onclick=()=>setSound(!sound);
  $('prev').onclick=e=>{if(!e.detail)go(si-1)};$('next').onclick=e=>{if(!e.detail)si<sm.slides.length-1?go(si+1):endStory()}}
 $('x').onclick=()=>endStory(true);$('back').onclick=()=>{if(last&&state!=='fly')openStory(last.m,last.n,last.i)};addEventListener('keydown',e=>{if(!sm)return;if(e.key==='Escape')endStory(true);if(e.key==='ArrowRight')si<sm.slides.length-1?go(si+1):endStory();if(e.key==='ArrowLeft')go(si-1)});
 function reveal(){const f=idx>=MEMORIES.length;
- if(f){$('card').className='on fin';$('num').textContent=FINAL.title;$('wish').textContent=FINAL.text}else{openStory(MEMORIES[idx],idx+1);$('dots').children[idx].className='on';$('dots').children[idx].disabled=false}
+ if(f){hit('final','Дійшли до побажання');$('card').className='on fin';$('num').textContent=FINAL.title;$('wish').textContent=FINAL.text}else{openStory(MEMORIES[idx],idx+1);$('dots').children[idx].className='on';$('dots').children[idx].disabled=false}
  idx=f?0:idx+1;state='shown';$('shake').textContent=f?'Пригадати ще раз':idx===MEMORIES.length?'Потрусити востаннє':'Потрусити ще'}
 // побажання з'являється, навіть якщо телефон малює повільно
 let late=0;const land=()=>{clearTimeout(late);if(state==='fly')reveal()};
-function shake(end){end=end===true;if(state==='fly')return;root.classList.add('open');root.classList.remove('done','ask');$('card').classList.remove('on');closeStory();
+function shake(end){end=end===true;if(state==='fly')return;if(!end)hit('potrusyly-kub','Потрусили куб');root.classList.add('open');root.classList.remove('done','ask');$('card').classList.remove('on');closeStory();
  if(idx===0)[...$('dots').children].forEach(d=>{d.className='';d.disabled=true});
  state='fly';clearTimeout(late);late=setTimeout(()=>{fx3?.drop();land()},end?1700:6500);if(fx3)fx3.shake(idx,end);else{if(!calm)$('poster').animate([0,-9,8,-6,5,-2,0].map(x=>({transform:`scale(1.03) translateX(${x}px)`})),{duration:700});setTimeout(land,end?300:750)}}
 $('shake').onclick=shake;
@@ -920,4 +921,5 @@ function noFx(e){console.error(e);fx3=null;$('poster').src='mem/poster.jpg';root
 const boot=()=>{try{if(!self.THREE)throw Error('не завантажилась 3D-бібліотека');scene3d()}catch(e){noFx(e)}};
 setTimeout(()=>{if(self.THREE)return boot();const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';t.onload=t.onerror=boot;document.head.append(t)},60);
 }
-</script></body></html>
+</script>
+<script data-goatcounter="https://kub-lun.goatcounter.com/count" data-goatcounter-settings='{"path":"/"}' async src="https://gc.zgo.at/count.js"></script></body></html>
