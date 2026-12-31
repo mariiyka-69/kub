@@ -686,7 +686,7 @@ cars.forEach(c=>S.add(c.m));
 const FONT={0:['01110','11011','11011','11011','11011','11011','01110'],2:['11110','00011','00011','01110','11000','11000','11111'],6:['01110','11000','11000','11110','11011','11011','01110'],7:['11111','00011','00011','00110','00110','01100','01100']};
 const pedG=t=>model(56,PH0+2,56,b=>{b(0,0,0,56,2,56,K.g4);b(2,2,2,52,PH0-4,52,()=>0);for(let y=2;y<PH0-2;y++)b(3,y,3,50,1,50,K.g3);b(1,PH0-3,1,54,3,54,K.g4);b(6,PH0,6,44,1,44,K.snow);
  for(let i=1;i<55;i++)for(const[x,z]of[[i,1],[i,54],[1,i],[54,i]]){const c=i%5===1?GAR[1]:K.fir2;b(x,PH0,z,1,1,1,c);}
- [...t].forEach((c,i)=>FONT[c].forEach((l,y)=>[...l].forEach((q,x)=>{if(!+q)return;const u=17+i*6+x,v=PH0-5-y;b(u,v,52,1,1,1,K.ic);b(55-u,v,3,1,1,1,K.ic);b(52,v,55-u,1,1,1,K.ic);b(3,v,u,1,1,1,K.ic)})))},1,1);
+ [...t].forEach((c,i)=>FONT[c].forEach((l,y)=>[...l].forEach((q,x)=>{if(!+q)return;const u=17+i*6+x,v=PH0-6-y;b(u,v,52,1,1,1,K.ic);b(55-u,v,3,1,1,1,K.ic);b(52,v,55-u,1,1,1,K.ic);b(3,v,u,1,1,1,K.ic)})))},1,1);
 const pG=[pedG('2026'),pedG('2027')],ped=M(pG[0]);ped.position.set(180,G0,180);S.add(ped);
 const E=42,H=E/2,Cube=new T.Group();S.add(Cube);const CY=G0+PH0+4+H;
 const inner=new T.Group();Cube.add(inner);inner.position.y=-H+1.2;
